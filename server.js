@@ -12,7 +12,12 @@ for (const key of required) {
   if (!process.env[key]) console.warn(`[configuration] Missing ${key}`);
 }
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || 'sk_test_placeholder');
+const stripe = new Stripe(
+  process.env.STRIPE_SECRET_KEY || 'sk_test_placeholder',
+  {
+    apiVersion: '2025-03-31.basil'
+  }
+);
 const app = express();
 const port = Number(process.env.PORT || 3000);
 const publicUrl = (process.env.PUBLIC_URL || `http://localhost:${port}`).replace(/\/$/, '');
