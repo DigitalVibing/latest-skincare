@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Take a two-minute skincare survey and receive a personalized, budget-aware routine from Latest Skincare. Explore ingredient guides, practical skin education, and flexible memberships." />
+  <meta name="keywords" content="personalized skincare routine, skincare quiz, oily skin routine, dry skin routine, acne skincare, skin barrier, retinol beginners" />
+  <meta property="og:title" content="Latest Skincare — Your skin, understood." />
+  <meta property="og:description" content="Build a simple personalized skincare routine around your skin type, concerns, sensitivity, and budget." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Latest Skincare</title>
+  <style>
+    :root {
+      --espresso: #714329;
+      --caramel: #b08463;
+      --rosewood: #b9937b;
+      --linen: #d0b9a7;
+      --taupe: #b5a192;
+      --cream: #f7f1e9;
+      --ink: #211c18;
+      --muted: #665d56;
+      --white: #fffdfa;
+      --shadow: 0 22px 65px rgba(53, 31, 19, .16);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 5%, rgba(208,185,167,.45), transparent 27%),
+        linear-gradient(135deg, #262621 0%, #1f211e 100%);
+      min-height: 100vh;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .site-shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 28px auto 72px;
+    }
+
+    .hero {
+      min-height: 680px;
+      background: var(--cream);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .nav {
+      position: absolute;
+      inset: 0 0 auto 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 36px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--espresso);
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 26px;
+      font-style: italic;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 700; }
+    .nav-links a { opacity: .86; }
+    .nav-links a:hover { opacity: 1; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      min-height: 680px;
+    }
+
+    .hero-art {
+      position: relative;
+      overflow: hidden;
+      min-height: 620px;
+      background-image:
+        linear-gradient(180deg, rgba(113,67,41,.03), rgba(113,67,41,.12)),
+        url("assets/hero-products.webp");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset -18px 0 30px rgba(45,25,14,.08);
+      pointer-events: none;
+    }
+
+    .hero-copy {
+      padding: 145px 68px 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(181,161,146,.28), transparent 35%),
+        var(--cream);
+    }
+
+    .eyebrow { color: var(--espresso); font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; margin: 0; font-weight: 500; line-height: .96; }
+    h1 { font-size: clamp(56px, 7vw, 96px); max-width: 620px; margin: 18px 0 26px; letter-spacing: -.055em; }
+    .hero-copy p { color: var(--muted); font-size: 17px; line-height: 1.65; max-width: 520px; margin: 0 0 32px; }
+
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 24px;
+      font-weight: 800;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: white; background: var(--ink); box-shadow: 0 12px 25px rgba(33,28,24,.2); }
+    .btn-secondary { color: var(--espresso); background: rgba(208,185,167,.45); border: 1px solid rgba(113,67,41,.14); }
+
+    .trust-row { display:flex; gap:20px; flex-wrap:wrap; margin-top:32px; color:#574d46; font-size:13px; font-weight:700; }
+    .trust-row span::before { content:"✓"; color:var(--espresso); margin-right:7px; }
+
+    section { margin-top: 26px; background: var(--cream); border-radius: var(--radius-xl); box-shadow: var(--shadow); overflow:hidden; }
+    .section-inner { padding: 76px 64px; }
+    .section-head { max-width: 720px; margin-bottom: 38px; }
+    .section-head h2 { font-size: clamp(42px, 5vw, 66px); letter-spacing: -.04em; margin: 12px 0 18px; }
+    .section-head p { color:var(--muted); line-height:1.7; margin:0; }
+
+    .steps { display:grid; grid-template-columns: repeat(3,1fr); gap:18px; }
+    .step { padding:26px; border-radius:var(--radius-lg); background:rgba(208,185,167,.26); border:1px solid rgba(113,67,41,.1); }
+    .step-num { width:38px; height:38px; display:grid; place-items:center; border-radius:50%; color:#fff; background:var(--espresso); font-weight:800; margin-bottom:18px; }
+    .step h3 { font-size:29px; line-height:1.05; margin-bottom:10px; }
+    .step p { margin:0; color:var(--muted); line-height:1.6; }
+
+    .survey-wrap { display:grid; grid-template-columns: .68fr 1.32fr; min-height: 690px; }
+    .survey-aside { padding:64px 48px; color:#fff; background:linear-gradient(155deg,var(--espresso),#4f2c1b); position:relative; overflow:hidden; }
+    .survey-aside::after { content:""; position:absolute; width:310px; height:310px; border-radius:50%; right:-120px; bottom:-110px; background:rgba(208,185,167,.18); }
+    .survey-aside h2 { font-size:54px; margin:16px 0 20px; }
+    .survey-aside p { color:rgba(255,255,255,.78); line-height:1.7; }
+    .progress-label { margin-top:40px; display:flex; justify-content:space-between; font-size:13px; font-weight:800; }
+    .progress-track { height:9px; background:rgba(255,255,255,.18); border-radius:99px; margin-top:10px; overflow:hidden; }
+    .progress-bar { height:100%; width:14.28%; border-radius:99px; background:var(--linen); transition:width .35s ease; }
+
+    .survey-panel { padding:64px 56px; background:#fffaf4; }
+    .question { display:none; animation:fade .32s ease; }
+    .question.active { display:block; }
+    @keyframes fade { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:none} }
+    .question small { color:var(--espresso); font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .question h3 { font-size:43px; line-height:1.05; margin:14px 0 14px; }
+    .question > p { color:var(--muted); margin:0 0 26px; }
+
+    .options { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .option { position:relative; }
+    .option input { position:absolute; opacity:0; pointer-events:none; }
+    .option label {
+      display:block; padding:17px 18px; border-radius:15px; border:1.5px solid #dfd2c7; background:#fff; font-weight:700; transition:.2s ease;
+    }
+    .option label:hover { border-color:var(--caramel); transform:translateY(-1px); }
+    .option input:checked + label { border-color:var(--espresso); background:rgba(208,185,167,.3); box-shadow:0 0 0 3px rgba(113,67,41,.08); }
+
+    .field { margin-bottom:14px; }
+    .field label { display:block; font-size:13px; font-weight:800; margin-bottom:7px; }
+    .field input, .field select {
+      width:100%; border:1.5px solid #dfd2c7; border-radius:14px; padding:15px 16px; background:#fff; outline:none;
+    }
+    .field input:focus, .field select:focus { border-color:var(--espresso); box-shadow:0 0 0 3px rgba(113,67,41,.08); }
+
+    .survey-controls { display:flex; justify-content:space-between; gap:12px; margin-top:34px; }
+    .survey-controls .btn { min-width:120px; }
+    .error { min-height:22px; margin-top:13px; color:#9b2f2f; font-size:13px; font-weight:700; }
+
+    .plans { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch; }
+    .plan { position:relative; padding:30px; border-radius:var(--radius-lg); border:1px solid rgba(113,67,41,.14); background:#fffaf5; }
+    .plan.featured { background:linear-gradient(160deg,var(--espresso),#4c2a19); color:#fff; transform:translateY(-10px); box-shadow:0 24px 44px rgba(75,42,25,.25); }
+    .badge { position:absolute; top:18px; right:18px; background:var(--linen); color:var(--espresso); border-radius:99px; padding:7px 10px; font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.08em; }
+    .plan h3 { font-size:34px; }
+    .price { font-family:Georgia,serif; font-size:53px; margin:20px 0 4px; }
+    .price span { font-family:Inter,sans-serif; font-size:14px; opacity:.68; }
+    .plan-sub { color:var(--muted); min-height:45px; }
+    .featured .plan-sub { color:rgba(255,255,255,.72); }
+    .plan ul { list-style:none; margin:24px 0 28px; padding:0; display:grid; gap:12px; }
+    .plan li::before { content:"✓"; margin-right:9px; font-weight:900; color:var(--espresso); }
+    .featured li::before { color:var(--linen); }
+    .plan .btn { width:100%; }
+    .featured .btn { background:var(--linen); color:var(--espresso); }
+
+    .results-card { display:none; margin-top:24px; padding:28px; border-radius:20px; background:rgba(208,185,167,.24); border:1px solid rgba(113,67,41,.12); }
+    .results-card.show { display:block; }
+    .results-card h3 { font-size:33px; margin-bottom:12px; }
+    .recommendations { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:18px; }
+    .rec { background:#fff; border-radius:15px; padding:16px; }
+    .rec strong { display:block; margin-bottom:5px; color:var(--espresso); }
+    .rec span { color:var(--muted); font-size:14px; line-height:1.45; }
+
+    .checkout-modal { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(24,19,16,.72); backdrop-filter:blur(6px); }
+    .checkout-modal.open { display:flex; }
+    .modal-card { width:min(560px,100%); max-height:92vh; overflow:auto; background:var(--cream); border-radius:26px; padding:30px; box-shadow:0 30px 80px rgba(0,0,0,.36); }
+    .modal-top { display:flex; justify-content:space-between; gap:15px; align-items:start; }
+    .modal-top h3 { font-size:39px; }
+    .close { width:38px; height:38px; border-radius:50%; border:0; background:rgba(113,67,41,.12); font-size:21px; }
+    .order-box { margin:20px 0; padding:16px; border-radius:15px; background:#fff; display:flex; justify-content:space-between; font-weight:800; }
+    .notice { font-size:12px; color:var(--muted); line-height:1.5; }
+
+    footer { color:rgba(255,255,255,.75); padding:35px 10px 0; text-align:center; font-size:13px; line-height:1.6; }
+
+
+    .feature-grid, .article-grid, .ingredient-grid, .policy-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .feature-card, .article-card, .ingredient-card, .policy-card { border-radius:var(--radius-lg); padding:26px; background:#fffaf5; border:1px solid rgba(113,67,41,.12); }
+    .feature-card h3, .article-card h3, .ingredient-card h3, .policy-card h3 { font-size:30px; line-height:1.08; margin-bottom:10px; }
+    .feature-card p, .article-card p, .ingredient-card p, .policy-card p { color:var(--muted); line-height:1.65; margin:0; }
+    .tag { display:inline-block; margin-bottom:14px; border-radius:99px; padding:7px 10px; background:rgba(208,185,167,.42); color:var(--espresso); font-size:11px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
+    .article-card a { display:inline-flex; margin-top:18px; color:var(--espresso); font-weight:900; }
+    .split-panel { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:stretch; }
+    .about-panel, .lead-panel { padding:38px; border-radius:var(--radius-lg); }
+    .about-panel { background:linear-gradient(145deg,var(--espresso),#4f2c1b); color:#fff; }
+    .about-panel p { color:rgba(255,255,255,.78); line-height:1.75; }
+    .lead-panel { background:rgba(208,185,167,.28); border:1px solid rgba(113,67,41,.12); }
+    .lead-panel h3, .about-panel h3 { font-size:40px; line-height:1.05; margin-bottom:14px; }
+    .inline-form { display:flex; gap:10px; margin-top:22px; }
+    .inline-form input { flex:1; min-width:0; border:1.5px solid #d6c5b8; border-radius:999px; padding:15px 18px; background:#fff; outline:none; }
+    .form-status { min-height:20px; margin-top:10px; font-size:13px; font-weight:800; color:var(--espresso); }
+    .proof-note { padding:18px 22px; border-left:4px solid var(--espresso); background:rgba(208,185,167,.25); border-radius:0 15px 15px 0; color:var(--muted); line-height:1.65; margin-bottom:26px; }
+    .faq-list { display:grid; gap:12px; }
+    details { background:#fffaf5; border:1px solid rgba(113,67,41,.12); border-radius:16px; padding:18px 20px; }
+    summary { cursor:pointer; font-weight:900; color:var(--ink); }
+    details p { color:var(--muted); line-height:1.65; margin:12px 0 0; }
+    .contact-form { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .contact-form .full { grid-column:1/-1; }
+    .contact-form textarea { width:100%; min-height:130px; resize:vertical; border:1.5px solid #dfd2c7; border-radius:14px; padding:15px 16px; background:#fff; font:inherit; }
+    .legal-copy { color:var(--muted); line-height:1.68; font-size:14px; }
+    .social-strip { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+    .social-chip { border-radius:999px; padding:10px 14px; background:#fff; border:1px solid rgba(113,67,41,.13); font-size:13px; font-weight:800; }
+    .roadmap { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:26px; }
+    .roadmap div { padding:18px; border-radius:16px; background:rgba(208,185,167,.24); font-weight:800; color:var(--espresso); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .survey-wrap { grid-template-columns:1fr; }
+      .hero-art { min-height:520px; }
+      .hero-copy { padding:70px 34px; }
+      .nav { position:relative; background:var(--cream); }
+      .nav-links a:not(.survey-link) { display:none; }
+      .steps, .plans, .feature-grid, .article-grid, .ingredient-grid, .policy-grid, .roadmap { grid-template-columns:1fr; }
+      .split-panel { grid-template-columns:1fr; }
+      .contact-form { grid-template-columns:1fr; }
+      .contact-form .full { grid-column:auto; }
+      .plan.featured { transform:none; }
+      .survey-aside, .survey-panel, .section-inner { padding:48px 30px; }
+      .recommendations { grid-template-columns:1fr; }
+    }
+    @media (max-width: 560px) {
+      .site-shell { width:min(100% - 16px,1180px); margin-top:8px; }
+      .hero, section { border-radius:24px; }
+      .nav { padding:20px; }
+      .hero-art { min-height:430px; }
+      h1 { font-size:57px; }
+      .options { grid-template-columns:1fr; }
+      .survey-aside h2 { font-size:46px; }
+      .question h3 { font-size:37px; }
+      .survey-controls { flex-direction:column-reverse; }
+      .inline-form { flex-direction:column; }
+      .survey-controls .btn { width:100%; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Latest Skincare","description":"Personalized educational skincare routines based on a short survey.","sameAs":[]}
+  </script>
+</head>
+<body>
+  <main class="site-shell">
+    <section class="hero" id="home">
+      <nav class="nav">
+        <a class="brand" href="#home"><span class="brand-mark">L</span><span>Latest Skincare</span></a>
+        <div class="nav-links">
+          <a href="#how">How it works</a>
+          <a href="#ingredients">Ingredients</a>
+          <a href="#learn">Learn</a>
+          <a href="#plans">Memberships</a>
+          <a class="survey-link" href="#survey">Take the survey</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div class="hero-art" role="img" aria-label="Unbranded skincare tubes, serum bottles, cleanser, and moisturizer arranged on a stone pedestal"></div>
+        <div class="hero-copy">
+          <span class="eyebrow">A smarter routine starts here</span>
+          <h1>Your skin, understood.</h1>
+          <p>Answer a quick skincare survey and receive a personalized routine built around your skin type, concerns, sensitivity, goals, and budget.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#survey">Build my routine</a>
+            <a class="btn btn-secondary" href="#plans">See memberships</a>
+          </div>
+          <div class="trust-row">
+            <span>Personalized recommendations</span>
+            <span>Cancel anytime</span>
+            <span>No one-size-fits-all routines</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="section-inner">
+        <div class="section-head">
+          <span class="eyebrow">How Latest works</span>
+          <h2>From confusion to a simple routine.</h2>
+          <p>We turn your answers into an easy morning and evening product list, then email the plan after membership checkout.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-num">1</div><h3>Tell us about your skin</h3><p>Share your skin type, top concerns, sensitivity, current routine, and target budget.</p></article>
+          <article class="step"><div class="step-num">2</div><h3>Choose your membership</h3><p>Select the level of guidance and routine support that fits your goals.</p></article>
+          <article class="step"><div class="step-num">3</div><h3>Receive your routine</h3><p>Your personalized product categories and usage order are prepared for email delivery.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="survey">
+      <div class="survey-wrap">
+        <aside class="survey-aside">
+          <span class="eyebrow" style="color:#e7d7ca">Skin profile</span>
+          <h2>Let’s learn what your skin needs.</h2>
+          <p>This survey takes about two minutes. Your answers stay in your browser in this demo and are used to build your recommendations.</p>
+          <div class="progress-label"><span id="progressText">Question 1 of 7</span><span id="progressPercent">14%</span></div>
+          <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        </aside>
+
+        <div class="survey-panel">
+          <form id="skinSurvey" novalidate>
+            <div class="question active" data-step="0">
+              <small>Question 01</small><h3>How does your skin usually feel?</h3><p>Choose the closest match on an average day.</p>
+              <div class="options">
+                <div class="option"><input type="radio" name="skinType" id="dry" value="Dry"><label for="dry">Dry or tight</label></div>
+                <div class="option"><input type="radio" name="skinType" id="oily" value="Oily"><label for="oily">Oily or shiny</label></div>
+                <div class="option"><input type="radio" name="skinType" id="combo" value="Combination"><label for="combo">Combination</label></div>
+                <div class="option"><input type="radio" name="skinType" id="normal" value="Normal"><label for="normal">Balanced / normal</label></div>
+              </div>
+            </div>
+
+            <div class="question" data-step="1">
+              <small>Question 02</small><h3>What is your main concern?</h3><p>Pick the issue you want your routine to prioritize first.</p>
+              <div class="options">
+                <div class="option"><input type="radio" name="concern" id="acne" value="Acne and breakouts"><label for="acne">Acne and breakouts</label></div>
+                <div class="option"><input type="radio" name="concern" id="darkspots" value="Dark spots and uneven tone"><label for="darkspots">Dark spots / uneven tone</label></div>
+                <div class="option"><input type="radio" name="concern" id="texture" value="Texture and clogged pores"><label for="texture">Texture / clogged pores</label></div>
+                <div class="option"><input type="radio" name="concern" id="aging" value="Fine lines and firmness"><label for="aging">Fine lines / firmness</label></div>
+                <div class="option"><input type="radio" name="concern" id="redness" value="Redness and sensitivity"><label for="redness">Redness / sensitivity</label></div>
+                <div class="option"><input type="radio" name="concern" id="dull" value="Dullness and dehydration"><label for="dull">Dullness / dehydration</label></div>
+              </div>
+            </div>
+
+            <div class="question" data-step="2">
+              <small>Question 03</small><h3>How sensitive is your skin?</h3><p>Think about stinging, redness, flaking, or reactions to new products.</p>
+              <div class="options">
+                <div class="option"><input type="radio" name="sensitivity" id="low" value="Low"><label for="low">Rarely reacts</label></div>
+                <div class="option"><input type="radio" name="sensitivity" id="medium" value="Moderate"><label for="medium">Sometimes reacts</label></div>
+                <div class="option"><input type="radio" name="sensitivity" id="high" value="High"><label for="high">Very sensitive</label></div>
+                <div class="option"><input type="radio" name="sensitivity" id="unsure" value="Unsure"><label for="unsure">Not sure</label></div>
+              </div>
+            </div>
+
+            <div class="question" data-step="3">
+              <small>Question 04</small><h3>How many steps feel realistic?</h3><p>A consistent simple routine is better than an elaborate routine you will not use.</p>
+              <div class="options">
+                <div class="option"><input type="radio" name="steps" id="minimal" value="3"><label for="minimal">3-step essentials</label></div>
+                <div class="option"><input type="radio" name="steps" id="balanced" value="5"><label for="balanced">5-step balanced routine</label></div>
+                <div class="option"><input type="radio" name="steps" id="complete" value="7"><label for="complete">7-step complete routine</label></div>
+                <div class="option"><input type="radio" name="steps" id="guided" value="Flexible"><label for="guided">Recommend what is best</label></div>
+              </div>
+            </div>
+
+            <div class="question" data-step="4">
+              <small>Question 05</small><h3>What is your monthly product budget?</h3><p>This helps keep recommendations realistic.</p>
+              <div class="options">
+                <div class="option"><input type="radio" name="budget" id="budget1" value="Under $40"><label for="budget1">Under $40</label></div>
+                <div class="option"><input type="radio" name="budget" id="budget2" value="$40–$80"><label for="budget2">$40–$80</label></div>
+                <div class="option"><input type="radio" name="budget" id="budget3" value="$80–$150"><label for="budget3">$80–$150</label></div>
+                <div class="option"><input type="radio" name="budget" id="budget4" value="$150+"><label for="budget4">$150+</label></div>
+              </div>
+            </div>
+
+            <div class="question" data-step="5">
+              <small>Question 06</small><h3>Are you currently using active ingredients?</h3><p>Examples include retinoids, exfoliating acids, benzoyl peroxide, or prescription treatments.</p>
+              <div class="options">
+                <div class="option"><input type="radio" name="actives" id="activeyes" value="Yes"><label for="activeyes">Yes, regularly</label></div>
+                <div class="option"><input type="radio" name="actives" id="activesome" value="Sometimes"><label for="activesome">Sometimes</label></div>
+                <div class="option"><input type="radio" name="actives" id="activeno" value="No"><label for="activeno">No</label></div>
+                <div class="option"><input type="radio" name="actives" id="activeunsure" value="Unsure"><label for="activeunsure">Not sure</label></div>
+              </div>
+            </div>
+
+            <div class="question" data-step="6">
+              <small>Final step</small><h3>Where should we send your plan?</h3><p>Your email will be securely passed to Stripe Checkout and used to deliver your personalized routine after payment.</p>
+              <div class="field"><label for="name">First name</label><input id="name" name="name" autocomplete="given-name" placeholder="Your first name" /></div>
+              <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+            </div>
+
+            <div class="error" id="surveyError"></div>
+            <div class="survey-controls">
+              <button class="btn btn-secondary" type="button" id="backBtn" style="visibility:hidden">Back</button>
+              <button class="btn btn-primary" type="button" id="nextBtn">Next</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="section-inner">
+        <div class="section-head">
+          <span class="eyebrow">Membership options</span>
+          <h2>Choose your level of support.</h2>
+          <p>Complete the survey first so your recommendation list can be included in the confirmation email.</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan">
+            <h3>Essential</h3><div class="price">$19<span>/month</span></div>
+            <p class="plan-sub">A simple personalized routine for skincare beginners.</p>
+            <ul><li>Personalized AM + PM routine</li><li>Up to 5 product categories</li><li>Monthly routine refresh</li><li>Email delivery</li></ul>
+            <button class="btn btn-secondary plan-button" data-plan="Essential" data-price="$19/month">Choose Essential</button>
+          </article>
+
+          <article class="plan featured">
+            <span class="badge">Most popular</span>
+            <h3>Complete</h3><div class="price">$39<span>/month</span></div>
+            <p class="plan-sub">More guidance, product alternatives, and routine adjustments.</p>
+            <ul><li>Everything in Essential</li><li>Budget + premium options</li><li>Ingredient compatibility guide</li><li>Biweekly plan adjustments</li></ul>
+            <button class="btn plan-button" data-plan="Complete" data-price="$39/month">Choose Complete</button>
+          </article>
+
+          <article class="plan">
+            <h3>Concierge</h3><div class="price">$69<span>/month</span></div>
+            <p class="plan-sub">High-touch support for a more complex skincare journey.</p>
+            <ul><li>Everything in Complete</li><li>Weekly routine check-ins</li><li>Seasonal routine updates</li><li>Priority email support</li></ul>
+            <button class="btn btn-secondary plan-button" data-plan="Concierge" data-price="$69/month">Choose Concierge</button>
+          </article>
+        </div>
+
+        <div class="results-card" id="resultsCard">
+          <h3>Your preliminary routine</h3>
+          <p id="resultSummary"></p>
+          <div class="recommendations" id="recommendations"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="ingredients">
+      <div class="section-inner">
+        <div class="section-head"><span class="eyebrow">Ingredient library</span><h2>Know what belongs in your routine.</h2><p>Clear, beginner-friendly explanations help you avoid overloading your skin and choose ingredients that match your goals.</p></div>
+        <div class="ingredient-grid">
+          <article class="ingredient-card"><span class="tag">Barrier support</span><h3>Ceramides</h3><p>Skin-identical lipids that help reduce moisture loss and support a weakened barrier. Useful for dry, irritated, or over-exfoliated skin.</p></article>
+          <article class="ingredient-card"><span class="tag">Oil & pores</span><h3>Salicylic acid</h3><p>An oil-soluble exfoliant that can help clear clogged pores. Start slowly, especially if your skin is sensitive or already uses strong actives.</p></article>
+          <article class="ingredient-card"><span class="tag">Tone & balance</span><h3>Niacinamide</h3><p>A versatile form of vitamin B3 that may support the barrier, reduce the appearance of excess oil, and improve uneven-looking tone.</p></article>
+          <article class="ingredient-card"><span class="tag">Hydration</span><h3>Glycerin</h3><p>A humectant that attracts water into the upper layers of skin. It works well across skin types and is often easier to tolerate than trendy actives.</p></article>
+          <article class="ingredient-card"><span class="tag">Texture & lines</span><h3>Retinoids</h3><p>Vitamin A derivatives used for texture, breakouts, and visible signs of aging. Introduce gradually and avoid during pregnancy unless cleared by a clinician.</p></article>
+          <article class="ingredient-card"><span class="tag">Daily essential</span><h3>Broad-spectrum SPF</h3><p>Daily sunscreen helps protect against UV-related dark spots and premature visible aging. Use SPF 30 or higher and reapply outdoors.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="learn">
+      <div class="section-inner">
+        <div class="section-head"><span class="eyebrow">Skincare education</span><h2>Practical answers for real skin concerns.</h2><p>These guides are designed to attract search traffic while giving visitors useful information before they take the survey.</p></div>
+        <div class="article-grid">
+          <article class="article-card"><span class="tag">Oily skin</span><h3>A simple routine for oily skin</h3><p>Learn how a gentle cleanser, lightweight moisturizer, targeted treatment, and sunscreen can work together without stripping your skin.</p><a href="#survey">Build an oily-skin routine →</a></article>
+          <article class="article-card"><span class="tag">Skin barrier</span><h3>Signs your barrier needs a reset</h3><p>Stinging, tightness, sudden sensitivity, and flaking can follow over-exfoliation. A shorter routine may be the smartest next step.</p><a href="#survey">Create a barrier-friendly plan →</a></article>
+          <article class="article-card"><span class="tag">Beginners</span><h3>Retinol without the overwhelm</h3><p>Start with a low frequency, moisturize well, avoid stacking irritating actives, and use sunscreen consistently.</p><a href="#survey">Personalize your starting plan →</a></article>
+          <article class="article-card"><span class="tag">Uneven tone</span><h3>Niacinamide vs. vitamin C</h3><p>Both can support brighter-looking skin, but the best choice depends on sensitivity, routine complexity, and the products you already use.</p><a href="#survey">Find your best fit →</a></article>
+          <article class="article-card"><span class="tag">Dry skin</span><h3>Why moisturizer is not always enough</h3><p>A non-stripping cleanser, humectant, barrier lipids, and changes to application order can make a dry-skin routine more effective.</p><a href="#survey">Build a hydration routine →</a></article>
+          <article class="article-card"><span class="tag">Breakouts</span><h3>Common acne-routine mistakes</h3><p>Using too many actives, skipping moisturizer, scrubbing aggressively, and changing products too quickly can make troubleshooting harder.</p><a href="#survey">Simplify my routine →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-inner">
+        <div class="split-panel">
+          <div class="about-panel"><span class="eyebrow" style="color:#e7d7ca">About Latest Skincare</span><h3>Less guesswork. More consistency.</h3><p>Latest Skincare helps people turn confusing product choices into a realistic routine based on skin type, sensitivity, goals, and budget. Recommendations are educational—not medical diagnoses—and are designed to encourage safe, gradual product use.</p><div class="social-strip"><span class="social-chip">TikTok education</span><span class="social-chip">Instagram routines</span><span class="social-chip">Pinterest guides</span><span class="social-chip">YouTube Shorts</span></div></div>
+          <div class="lead-panel"><span class="eyebrow">Free starter guide</span><h3>Get a 7-day skincare reset.</h3><p>Join the email list for a simple seven-day routine reset, ingredient basics, and reminders to introduce products slowly.</p><form class="inline-form" id="leadForm"><input id="leadEmail" type="email" required placeholder="you@example.com" aria-label="Email address"><button class="btn btn-primary" type="submit">Send my guide</button></form><div class="form-status" id="leadStatus" aria-live="polite"></div><p class="notice">By subscribing, you agree to receive skincare education and occasional offers. Unsubscribe anytime.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust">
+      <div class="section-inner">
+        <div class="section-head"><span class="eyebrow">Trust & transparency</span><h2>Built to earn confidence.</h2><p>We do not use invented before-and-after photos or fake reviews. Verified customer experiences can be added only after real customers give permission.</p></div>
+        <div class="proof-note"><strong>Results vary.</strong> Skincare outcomes depend on the concern, product formulation, consistency, environment, health factors, and professional care. Persistent, painful, or rapidly changing conditions should be evaluated by a licensed clinician.</div>
+        <div class="feature-grid">
+          <article class="feature-card"><h3>Clear recommendations</h3><p>Each routine explains product categories, usage order, frequency, and important cautions instead of making cure claims.</p></article>
+          <article class="feature-card"><h3>Patch-test first</h3><p>New products should be introduced one at a time so reactions are easier to identify and routines remain manageable.</p></article>
+          <article class="feature-card"><h3>Flexible memberships</h3><p>Subscribers can cancel according to the membership terms and use Stripe’s secure hosted checkout for payment.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-inner">
+        <div class="section-head"><span class="eyebrow">Growing with you</span><h2>A smarter skincare platform.</h2><p>The current survey and email routine are ready now. These customer tools are planned as future upgrades as the community grows.</p></div>
+        <div class="roadmap"><div>Progress tracking</div><div>Routine reminders</div><div>Ingredient checker</div><div>Product compatibility</div></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-inner">
+        <div class="section-head"><span class="eyebrow">Frequently asked questions</span><h2>Questions, answered.</h2></div>
+        <div class="faq-list">
+          <details><summary>Does Latest Skincare diagnose or cure skin conditions?</summary><p>No. The service provides educational product-category recommendations. It does not diagnose, treat, or cure medical conditions.</p></details>
+          <details><summary>When will I receive my routine?</summary><p>After Stripe confirms successful checkout, your personalized routine is prepared for delivery to the email used during checkout.</p></details>
+          <details><summary>Can I cancel my membership?</summary><p>Memberships are designed to be flexible. Cancellation and billing details should be managed through the customer billing process described in your purchase confirmation.</p></details>
+          <details><summary>Are the recommended products sponsored?</summary><p>Recommendations currently focus on product categories and ingredients. Any future affiliate links or sponsored placements will be clearly disclosed.</p></details>
+          <details><summary>What should I do if a product irritates my skin?</summary><p>Stop using the suspected product, simplify your routine, and seek medical care for severe swelling, breathing problems, significant pain, blistering, or worsening symptoms.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-inner">
+        <div class="section-head"><span class="eyebrow">Contact</span><h2>We’re here to help.</h2><p>Send a question about your membership, survey experience, or routine delivery.</p></div>
+        <form id="contactForm" class="contact-form">
+          <div class="field"><label for="contactName">Name</label><input id="contactName" required></div>
+          <div class="field"><label for="contactEmail">Email</label><input id="contactEmail" type="email" required></div>
+          <div class="field full"><label for="contactMessage">Message</label><textarea id="contactMessage" required></textarea></div>
+          <div class="full"><button class="btn btn-primary" type="submit">Send message</button><div class="form-status" id="contactStatus" aria-live="polite"></div></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="policies">
+      <div class="section-inner">
+        <div class="section-head"><span class="eyebrow">Policies</span><h2>Simple, visible terms.</h2><p>Replace the placeholder business email and jurisdiction details before launch, then have the final documents reviewed for your business location.</p></div>
+        <div class="policy-grid">
+          <article class="policy-card"><h3>Privacy</h3><p class="legal-copy">Survey and checkout information is used to create the requested routine, process payment, provide support, and send communications the customer agreed to receive. Payment details are handled by Stripe and are not stored in this website’s front end.</p></article>
+          <article class="policy-card"><h3>Membership terms</h3><p class="legal-copy">Subscriptions renew at the interval and price shown at checkout until canceled. Customers are responsible for entering a correct email address. Digital recommendation services may be delivered shortly after payment confirmation.</p></article>
+          <article class="policy-card"><h3>Refunds</h3><p class="legal-copy">Because personalized digital routines can be delivered immediately, refund eligibility may be limited after fulfillment. Applicable consumer rights still apply. Clearly publish your final refund window before accepting live payments.</p></article>
+          <article class="policy-card"><h3>Affiliate disclosure</h3><p class="legal-copy">Latest Skincare may later earn a commission from qualifying purchases made through clearly identified affiliate links. This will not increase the customer’s price, and paid relationships will be disclosed.</p></article>
+          <article class="policy-card"><h3>Medical disclaimer</h3><p class="legal-copy">Content is educational and not a substitute for diagnosis or treatment from a dermatologist or other licensed clinician. Do not delay professional care because of website content.</p></article>
+          <article class="policy-card"><h3>Accessibility</h3><p class="legal-copy">We aim to provide keyboard-friendly controls, readable contrast, meaningful labels, and responsive layouts. Contact us if you encounter an accessibility barrier.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Latest Skincare</strong><br />
+      Recommendations are educational and are not a medical diagnosis or a promise to cure a condition. Patch-test new products and consult a licensed clinician for persistent, painful, severe, or rapidly changing skin concerns.
+    </footer>
+  </main>
+
+  <div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card">
+      <div class="modal-top"><div><span class="eyebrow">Secure Stripe checkout</span><h3 id="checkoutTitle">Complete membership</h3></div><button class="close" id="closeModal" aria-label="Close">×</button></div>
+      <div class="order-box"><span id="orderPlan">Complete Membership</span><span id="orderPrice">$39/month</span></div>
+      <form id="checkoutForm">
+        <div class="field"><label for="checkoutName">Name</label><input id="checkoutName" required placeholder="Your name" /></div>
+        <div class="field"><label for="checkoutEmail">Email for your routine</label><input id="checkoutEmail" type="email" required placeholder="you@example.com" /></div>
+        <button class="btn btn-primary" id="stripeCheckoutButton" style="width:100%;margin-top:8px" type="submit">Continue to secure payment</button>
+        <p class="error" id="checkoutError" aria-live="polite"></p>
+      </form>
+      <p class="notice">Payments are completed on Stripe’s secure hosted checkout page. After Stripe confirms payment, the server emails the personalized routine to the address above.</p>
+    </div>
+  </div>
+
+  <script>
+    const questions = [...document.querySelectorAll('.question')];
+    const nextBtn = document.getElementById('nextBtn');
+    const backBtn = document.getElementById('backBtn');
+    const error = document.getElementById('surveyError');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const progressPercent = document.getElementById('progressPercent');
+    let step = 0;
+    let surveyData = null;
+
+    function updateSurveyUI() {
+      questions.forEach((q, i) => q.classList.toggle('active', i === step));
+      const percent = Math.round(((step + 1) / questions.length) * 100);
+      progressBar.style.width = percent + '%';
+      progressText.textContent = step === questions.length - 1 ? 'Final step' : `Question ${step + 1} of ${questions.length}`;
+      progressPercent.textContent = percent + '%';
+      backBtn.style.visibility = step === 0 ? 'hidden' : 'visible';
+      nextBtn.textContent = step === questions.length - 1 ? 'See my routine' : 'Next';
+      error.textContent = '';
+    }
+
+    function validateStep() {
+      const current = questions[step];
+      const radios = current.querySelectorAll('input[type="radio"]');
+      if (radios.length && ![...radios].some(r => r.checked)) {
+        error.textContent = 'Please choose an answer before continuing.';
+        return false;
+      }
+      if (step === questions.length - 1) {
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        if (!name) { error.textContent = 'Please enter your first name.'; return false; }
+        if (!/^\S+@\S+\.\S+$/.test(email)) { error.textContent = 'Please enter a valid email address.'; return false; }
+      }
+      return true;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (!validateStep()) return;
+      if (step < questions.length - 1) { step++; updateSurveyUI(); }
+      else finishSurvey();
+    });
+    backBtn.addEventListener('click', () => { if (step > 0) { step--; updateSurveyUI(); } });
+
+    function getValue(name) { return document.querySelector(`[name="${name}"]:checked`)?.value || ''; }
+
+    function buildRecommendations(data) {
+      const recs = [];
+      const cleanser = data.skinType === 'Oily' || data.concern.includes('Acne')
+        ? ['Gentle gel cleanser', 'Use morning and evening; avoid harsh scrubs.']
+        : ['Cream or lotion cleanser', 'Use a non-stripping cleanser to protect the skin barrier.'];
+      recs.push(cleanser);
+
+      if (data.concern.includes('Acne')) recs.push(['Salicylic acid or benzoyl peroxide treatment', data.sensitivity === 'High' ? 'Start only 1–2 nights weekly and consider clinician guidance.' : 'Introduce gradually on alternate nights.']);
+      if (data.concern.includes('Dark spots')) recs.push(['Brightening serum', 'Look for niacinamide, azelaic acid, or vitamin C; daily sunscreen is essential.']);
+      if (data.concern.includes('Texture')) recs.push(['Leave-on exfoliant', 'Choose a gentle BHA or AHA and avoid combining multiple exfoliants.']);
+      if (data.concern.includes('Fine lines')) recs.push(['Retinoid night treatment', data.sensitivity === 'High' ? 'Consider a low-strength option after speaking with a professional.' : 'Start 2 nights weekly, then increase slowly as tolerated.']);
+      if (data.concern.includes('Redness')) recs.push(['Barrier-support serum', 'Look for ceramides, panthenol, centella, or colloidal oatmeal.']);
+      if (data.concern.includes('Dullness')) recs.push(['Hydrating serum', 'Use humectants such as glycerin or hyaluronic acid on slightly damp skin.']);
+
+      recs.push(['Moisturizer', data.skinType === 'Oily' ? 'Choose a lightweight, non-comedogenic gel-cream.' : 'Choose a richer ceramide-based cream.']);
+      recs.push(['Broad-spectrum SPF 30+', 'Apply every morning; reapply during prolonged outdoor exposure.']);
+
+      const max = data.steps === '3' ? 3 : data.steps === '5' ? 5 : 7;
+      return recs.slice(0, max);
+    }
+
+    function finishSurvey() {
+      surveyData = {
+        skinType: getValue('skinType'), concern: getValue('concern'), sensitivity: getValue('sensitivity'),
+        steps: getValue('steps'), budget: getValue('budget'), actives: getValue('actives'),
+        name: document.getElementById('name').value.trim(), email: document.getElementById('email').value.trim()
+      };
+      surveyData.recommendations = buildRecommendations(surveyData);
+      localStorage.setItem('latestSkincareProfile', JSON.stringify(surveyData));
+
+      document.getElementById('resultSummary').textContent = `${surveyData.name}, your ${surveyData.skinType.toLowerCase()} skin profile is focused on ${surveyData.concern.toLowerCase()}. Choose a membership below to prepare this routine for email delivery.`;
+      document.getElementById('recommendations').innerHTML = surveyData.recommendations.map(([title, text]) => `<div class="rec"><strong>${title}</strong><span>${text}</span></div>`).join('');
+      document.getElementById('resultsCard').classList.add('show');
+      document.getElementById('checkoutName').value = surveyData.name;
+      document.getElementById('checkoutEmail').value = surveyData.email;
+      document.getElementById('plans').scrollIntoView({behavior:'smooth'});
+    }
+
+    const modal = document.getElementById('checkoutModal');
+    let chosenPlan = {name:'', price:''};
+    document.querySelectorAll('.plan-button').forEach(button => {
+      button.addEventListener('click', () => {
+        if (!surveyData) {
+          document.getElementById('survey').scrollIntoView({behavior:'smooth'});
+          error.textContent = 'Complete the survey before choosing a membership.';
+          return;
+        }
+        chosenPlan = { name: button.dataset.plan, price: button.dataset.price };
+        document.getElementById('orderPlan').textContent = chosenPlan.name + ' Membership';
+        document.getElementById('orderPrice').textContent = chosenPlan.price;
+        modal.classList.add('open');
+      });
+    });
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    document.getElementById('checkoutForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = document.getElementById('checkoutEmail').value.trim();
+      const name = document.getElementById('checkoutName').value.trim();
+      const checkoutButton = document.getElementById('stripeCheckoutButton');
+      const checkoutError = document.getElementById('checkoutError');
+
+      checkoutError.textContent = '';
+      checkoutButton.disabled = true;
+      checkoutButton.textContent = 'Opening Stripe…';
+
+      try {
+        const response = await fetch('/api/create-checkout-session', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            plan: chosenPlan.name,
+            customer: {name, email},
+            survey: surveyData
+          })
+        });
+        const payload = await response.json();
+        if (!response.ok || !payload.url) throw new Error(payload.error || 'Unable to start checkout.');
+        localStorage.setItem('latestSkincarePendingOrder', JSON.stringify({email, name, plan: chosenPlan, surveyData}));
+        window.location.assign(payload.url);
+      } catch (err) {
+        checkoutError.textContent = err.message || 'Checkout could not be started. Please try again.';
+        checkoutButton.disabled = false;
+        checkoutButton.textContent = 'Continue to secure payment';
+      }
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('success') === '1') {
+      setTimeout(() => alert('Payment successful. Your receipt and personalized skincare routine will be emailed shortly.'), 250);
+      history.replaceState({}, '', window.location.pathname + '#plans');
+    } else if (params.get('canceled') === '1') {
+      setTimeout(() => alert('Checkout was canceled. Your survey answers are still saved on this device.'), 250);
+      history.replaceState({}, '', window.location.pathname + '#plans');
+    }
+
+
+    async function submitJsonForm(url, data, statusEl, successMessage) {
+      statusEl.textContent = 'Sending…';
+      try {
+        const response = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || 'Unable to submit right now.');
+        statusEl.textContent = successMessage;
+        return true;
+      } catch (err) {
+        statusEl.textContent = err.message || 'Unable to submit right now.';
+        return false;
+      }
+    }
+
+    document.getElementById('leadForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = document.getElementById('leadEmail').value.trim();
+      const ok = await submitJsonForm('/api/free-guide', {email}, document.getElementById('leadStatus'), 'Your 7-day reset is on the way.');
+      if (ok) event.target.reset();
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = {name:document.getElementById('contactName').value.trim(), email:document.getElementById('contactEmail').value.trim(), message:document.getElementById('contactMessage').value.trim()};
+      const ok = await submitJsonForm('/api/contact', data, document.getElementById('contactStatus'), 'Message sent. We will reply by email.');
+      if (ok) event.target.reset();
+    });
+
+    updateSurveyUI();
+  </script>
+</body>
+</html>
